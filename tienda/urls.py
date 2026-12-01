@@ -53,4 +53,15 @@ urlpatterns = [
     path('pos/vaciar/', views.pos_vaciar, name='pos_vaciar'),
     path('pos/cobrar/', views.pos_cobrar, name='pos_cobrar'),
     path('ticket/<int:pk>/', views.ticket, name='ticket'),
+
+    # Punto de venta y ventas
+    path('pos/', views.pos, name='pos'),
+    path('pos/agregar/<int:pk>/', views.pos_agregar, name='pos_agregar'),
+    path('pos/restar/<int:pk>/', views.pos_restar, name='pos_restar'),
+    path('pos/quitar/<int:pk>/', views.pos_quitar, name='pos_quitar'),
+    path('pos/vaciar/', views.pos_vaciar, name='pos_vaciar'),
+    path('pos/cobrar/', views.pos_cobrar, name='pos_cobrar'),
+    path('ticket/<int:pk>/', views.ticket, name='ticket'),
+    path('ventas/', views.historial_ventas, name='historial_ventas'),
+
 ] 

@@ -291,3 +291,18 @@ def pos_cobrar(request):
 def ticket(request, pk):
     venta = get_object_or_404(Venta, pk=pk)
     return render(request, 'tienda/ticket.html', {'venta': venta})
+
+@login_required
+def historial_ventas(request):
+    ventas = Venta.objects.prefetch_related('detalles').all()
+    fecha = request.GET.get('fecha', '').strip()
+    if fecha:
+        ventas = ventas.filter(fecha__date=fecha)
+    
+    total_periodo = ventas.aggregate(suma=Sum('total'))['suma'] or Decimal('0.00')
+    
+    return render(request, 'tienda/ventas/historial.html', {
+        'ventas': ventas,
+        'fecha': fecha,
+        'total_periodo': total_periodo,
+    })

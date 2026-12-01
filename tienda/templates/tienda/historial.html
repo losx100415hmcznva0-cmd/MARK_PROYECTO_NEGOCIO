@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Historial de Ventas - Papelería Arte y Papel{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <h2>Historial de Ventas</h2>
+        <form method="get" style="display: flex; gap: 0.5rem; align-items: center;">
+            <label for="fecha"><strong>Filtrar por fecha:</strong></label>
+            <input type="date" id="fecha" name="fecha" value="{{ fecha }}" class="form-control">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            {% if fecha %}
+                <a href="{% url 'historial_ventas' %}" class="btn btn-neutral">Ver todas</a>
+            {% endif %}
+        </form>
+    </div>
+
+    <p style="margin: 1rem 0; font-size: 1.1rem;">
+        <strong>Total vendido {% if fecha %}el {{ fecha }}{% else %}(todas las ventas){% endif %}:</strong> 
+        <span style="color: #16a34a; font-weight: bold;">${{ total_periodo|floatformat:2 }}</span>
+    </p>
+
+    {% if ventas %}
+    <table>
+        <thead>
+            <tr>
+                <th>Ticket</th>
+                <th>Fecha y Hora</th>
+                <th>Productos vendidos (Cantidad x Artículo)</th>
+                <th>Total</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in ventas %}
+            <tr>
+                <td><strong>#{{ v.pk|stringformat:"04d" }}</strong></td>
+                <td>{{ v.fecha|date:"d/m/Y h:i A" }}</td>
+                <td>
+                    <ul style="margin: 0; padding-left: 1.2rem;">
+                        {% for d in v.detalles.all %}
+                        <li><strong>{{ d.cantidad }}x</strong> {{ d.nombre }} (${{ d.importe|floatformat:2 }})</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+                <td><strong>${{ v.total|floatformat:2 }}</strong></td>
+                <td>
+                    <a href="{% url 'ticket' v.pk %}" class="btn btn-primary" style="padding: 0.3rem 0.6rem; font-size: 0.85rem;">Ver Ticket</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No hay ventas registradas{% if fecha %} en esta fecha{% endif %}.</p>
+    {% endif %}
+</div>
+{% endblock %}
