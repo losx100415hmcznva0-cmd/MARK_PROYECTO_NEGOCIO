@@ -16,6 +16,7 @@
                 <a href="{% url 'lista_categorias' %}">Categorías</a>
                 <a href="{% url 'lista_clientes' %}">Clientes</a>
                 {% if user.is_authenticated %}
+                    <a href="{% url 'pos' %}">Punto de venta</a>
                     <a href="{% url 'dashboard' %}">Dashboard</a>
                     <span class="user-name">👤 {{ user.username }}</span>
                     <form action="{% url 'logout' %}" method="post" class="logout-form">
