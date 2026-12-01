@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Ticket #{{ venta.pk|stringformat:"04d" }}{% endblock %}
+
+{% block content %}
+<div class="ticket">
+    <h2>PAPELERÍA ARTE Y PAPEL</h2>
+    <p class="centro">Av. Morelos #123, Col. Centro</p>
+    <hr>
+    <p>Ticket: #{{ venta.pk|stringformat:"04d" }}</p>
+    <p>Fecha: {{ venta.fecha|date:"d/m/Y h:i A" }}</p>
+    <hr>
+    <table>
+        <tr><th>CANT</th><th>DESCRIPCIÓN</th><th class="der">P.UNIT</th><th class="der">IMPORTE</th></tr>
+        {% for d in venta.detalles.all %}
+        <tr>
+            <td>{{ d.cantidad }}</td>
+            <td>{{ d.nombre }}</td>
+            <td class="der">${{ d.precio|floatformat:2 }}</td>
+            <td class="der">${{ d.importe|floatformat:2 }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <hr>
+    <table>
+        <tr><td><strong>TOTAL:</strong></td><td class="der"><strong>${{ venta.total|floatformat:2 }}</strong></td></tr>
+        <tr><td>Efectivo:</td><td class="der">${{ venta.efectivo|floatformat:2 }}</td></tr>
+        <tr><td>Cambio:</td><td class="der">${{ venta.cambio|floatformat:2 }}</td></tr>
+    </table>
+    <hr>
+    <p class="centro">¡Gracias por su compra!</p>
+</div>
+
+<div class="ticket-botones no-print">
+    <a href="{% url 'pos' %}" class="btn btn-success">Nueva venta</a>
+    <a href="#" class="btn btn-neutral" onclick="window.print(); return false;">Imprimir</a>
+</div>
+{% endblock %}

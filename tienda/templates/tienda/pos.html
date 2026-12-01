@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Punto de venta - Papeleria Arte y Papel{% endblock %}
+
+{% block content %}
+<div class="pos">
+
+    <!-- ZONA A: venta actual -->
+    <div class="card">
+        <h2>Zona A: detalle de venta actual</h2>
+        {% if lineas %}
+        <table>
+            <tr>
+                <th>Cant.</th><th>Artículo</th><th>P. Unit</th><th>Importe</th><th>Quitar</th>
+            </tr>
+            {% for l in lineas %}
+            <tr>
+                <td>
+                    <form method="post" action="{% url 'pos_restar' l.producto.pk %}" class="inline-form">
+                        {% csrf_token %}<button class="btn-mini">-</button>
+                    </form>
+                    <strong>{{ l.cantidad }}</strong>
+                    <form method="post" action="{% url 'pos_agregar' l.producto.pk %}" class="inline-form">
+                        {% csrf_token %}<button class="btn-mini">+</button>
+                    </form>
+                </td>
+                <td>{{ l.producto.nombre }}</td>
+                <td>${{ l.producto.precio|floatformat:2 }}</td>
+                <td><strong>${{ l.importe|floatformat:2 }}</strong></td>
+                <td>
+                    <form method="post" action="{% url 'pos_quitar' l.producto.pk %}" class="inline-form">
+                        {% csrf_token %}<button class="btn-mini rojo">X</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p class="small">Aún no hay artículos. Elige uno de la zona B.</p>
+        {% endif %}
+    </div>
+
+    <!-- ZONA B: buscador y venta rápida -->
+    <div class="card">
+        <h2>Zona B: buscar y venta rápida</h2>
+        <form method="get" class="search-row">
+            <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Buscar producto por nombre..." autofocus>
+            <button class="btn btn-primary">Buscar</button>
+        </form>
+
+        <div class="quick-grid">
+            {% for p in productos %}
+            <form method="post" action="{% url 'pos_agregar' p.pk %}">
+                {% csrf_token %}
+                <button class="quick-btn">
+                    {{ p.nombre }}
+                    <small>${{ p.precio|floatformat:2 }} · {{ p.stock }} pzas</small>
+                </button>
+            </form>
+            {% empty %}
+            <p class="small">No hay productos disponibles con ese nombre.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Total y cobro -->
+<div class="pos-footer">
+    <div>
+        <div class="small">Artículos: {{ piezas }} pzas</div>
+        <div class="pos-total">TOTAL: ${{ total|floatformat:2 }}</div>
+    </div>
+
+    {% if lineas %}
+    <div class="pay-row">
+        <form method="post" action="{% url 'pos_cobrar' %}" class="pay-row">
+            {% csrf_token %}
+            <label for="efectivo">Efectivo recibido:</label>
+            <input type="number" id="efectivo" name="efectivo" step="0.01" min="0" required class="form-control">
+            <button class="btn btn-success" accesskey="c">COBRAR E IMPRIMIR</button>
+        </form>
+        <form method="post" action="{% url 'pos_vaciar' %}" class="inline-form">
+            {% csrf_token %}
+            <button class="btn btn-danger">Cancelar venta</button>
+        </form>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

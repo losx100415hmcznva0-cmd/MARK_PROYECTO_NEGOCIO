@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Categoria, Cliente, Producto
+from .models import Categoria, Cliente, Producto, Venta, DetalleVenta
 
 
 @admin.register(Categoria)
@@ -33,3 +33,15 @@ class ClienteAdmin(admin.ModelAdmin):
     search_fields = ('nombre', 'email')
     ordering = ('nombre',)
     date_hierarchy = 'fecha_registro'
+
+
+class DetalleVentaInline(admin.TabularInline):
+    model = DetalleVenta
+    extra = 0
+
+
+@admin.register(Venta)
+class VentaAdmin(admin.ModelAdmin):
+    list_display = ('id', 'fecha', 'total', 'efectivo', 'cambio')
+    date_hierarchy = 'fecha'
+    inlines = [DetalleVentaInline]

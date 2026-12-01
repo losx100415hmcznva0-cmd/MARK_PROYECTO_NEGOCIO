@@ -46,3 +46,33 @@ class Cliente(models.Model):
         verbose_name_plural = "Clientes"
 
 # Create your models here.
+
+
+class Venta(models.Model):
+    fecha = models.DateTimeField(auto_now_add=True)
+    total = models.DecimalField(max_digits=10, decimal_places=2)
+    efectivo = models.DecimalField(max_digits=10, decimal_places=2)
+    cambio = models.DecimalField(max_digits=10, decimal_places=2)
+
+    def __str__(self):
+        return f"Ticket #{self.pk:04d}"
+
+    class Meta:
+        verbose_name = "Venta"
+        verbose_name_plural = "Ventas"
+        ordering = ['-fecha']
+
+
+class DetalleVenta(models.Model):
+    venta = models.ForeignKey(Venta, on_delete=models.CASCADE, related_name='detalles')
+    producto = models.ForeignKey(Producto, on_delete=models.SET_NULL, null=True)
+    nombre = models.CharField(max_length=200)
+    cantidad = models.PositiveIntegerField()
+    precio = models.DecimalField(max_digits=10, decimal_places=2)
+
+    @property
+    def importe(self):
+        return self.precio * self.cantidad
+
+    def __str__(self):
+        return f"{self.cantidad} x {self.nombre}"

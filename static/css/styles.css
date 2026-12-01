@@ -200,3 +200,71 @@ form p { margin-bottom: 0.75rem; }
     padding: 0.75rem 1rem;
     margin-bottom: 1.25rem;
 }
+/* Punto de venta */
+.pos { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.25rem; align-items: start; }
+.pos h2 { color: var(--color-secondary); font-size: 15px; text-transform: uppercase; }
+.inline-form { display: inline; }
+.btn-mini {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    border-radius: 4px;
+    padding: 0 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.btn-mini.rojo { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+.search-row { display: flex; gap: 0.5rem; }
+.search-row .form-control { margin-bottom: 0; }
+.quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: var(--space); }
+.quick-btn {
+    width: 100%;
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
+    border-radius: 6px;
+    padding: 0.6rem 0.4rem;
+    color: var(--color-primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+.quick-btn small { display: block; color: var(--color-neutral); }
+.pos-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space);
+    background: #0f172a;
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 1.25rem;
+}
+.pos-total { font-family: var(--font-title); font-size: 32px; font-weight: 700; color: #38bdf8; }
+.pos-footer .form-control { width: 140px; margin: 0; }
+.pay-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+/* Ticket */
+.ticket {
+    max-width: 360px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    padding: 1.25rem;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+}
+.ticket h2 { text-align: center; font-family: 'Courier New', monospace; }
+.ticket .centro { text-align: center; }
+.ticket hr { border: none; border-top: 1px dashed #0f172a; margin: 0.6rem 0; }
+.ticket table { margin: 0; }
+.ticket th, .ticket td { padding: 2px 4px; border: none; background: none; }
+.ticket .der { text-align: right; }
+.ticket-botones { text-align: center; margin-top: var(--space); }
+
+@media (max-width: 768px) {
+    .pos { grid-template-columns: 1fr; }
+}
+@media print {
+    .site-header, .site-footer, .no-print, .messages { display: none; }
+    .container { margin: 0; max-width: none; }
+    .ticket { border: none; }
+}
