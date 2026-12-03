@@ -7,6 +7,8 @@ from django.db.models import Count, F, Sum
 from django.views.decorators.http import require_POST
 from .models import Categoria, Producto, Cliente, Venta, DetalleVenta
 from .forms import CategoriaForm, ProductoForm, ClienteForm
+from datetime import date
+from django.utils import timezone
 
 # INICIO
 def inicio(request):
@@ -294,15 +296,27 @@ def ticket(request, pk):
 
 @login_required
 def historial_ventas(request):
-    ventas = Venta.objects.prefetch_related('detalles').all()
-    fecha = request.GET.get('fecha', '').strip()
-    if fecha:
-        ventas = ventas.filter(fecha__date=fecha)
-    
-    total_periodo = ventas.aggregate(suma=Sum('total'))['suma'] or Decimal('0.00')
-    
+    hoy = timezone.localdate()
+
+    def leer_fecha(nombre):
+        try:
+            return date.fromisoformat(request.GET.get(nombre, ''))
+        except ValueError:
+            return hoy
+
+    desde, hasta = leer_fecha('desde'), leer_fecha('hasta')
+    if desde > hasta:
+        desde, hasta = hasta, desde
+
+    ventas = Venta.objects.filter(
+        fecha__date__gte=desde, fecha__date__lte=hasta
+    ).prefetch_related('detalles')
+    resumen = ventas.aggregate(total=Sum('total'), num=Count('id'))
+
     return render(request, 'tienda/ventas/historial.html', {
         'ventas': ventas,
-        'fecha': fecha,
-        'total_periodo': total_periodo,
+        'desde': desde,
+        'hasta': hasta,
+        'total': resumen['total'] or 0,
+        'num': resumen['num'],
     })
