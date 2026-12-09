@@ -260,11 +260,58 @@ form p { margin-bottom: 0.75rem; }
 .ticket .der { text-align: right; }
 .ticket-botones { text-align: center; margin-top: var(--space); }
 
-@media (max-width: 768px) {
-    .pos { grid-template-columns: 1fr; }
-}
+.actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.print-only { display: none; }
+
 @media print {
-    .site-header, .site-footer, .no-print, .messages { display: none; }
-    .container { margin: 0; max-width: none; }
-    .ticket { border: none; }
+    .site-header,
+    .site-footer,
+    .actions,
+    .btn,
+    .messages,
+    nav,
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+        font-size: 12pt;
+    }
+
+    .container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Muestra encabezado y tabla de inventario al imprimir */
+    div.print-only { display: block !important; margin-bottom: 1rem; }
+    table.print-only { display: table !important; }
+
+    /* Estilos para tablas imprimibles (inventario/reportes) */
+    .tabla-imprimible {
+        width: 100% !important;
+        box-shadow: none !important;
+        border-collapse: collapse !important;
+        border: 1px solid #000 !important;
+        font-size: 11pt;
+    }
+    .tabla-imprimible th,
+    .tabla-imprimible td {
+        border: 1px solid #000 !important;
+        padding: 0.4rem !important;
+        text-align: left;
+    }
+    .tabla-imprimible th {
+        background: #f0f0f0 !important;
+        color: #000 !important;
+    }
+    tr, img { page-break-inside: avoid; }
+    h1, h2 { font-size: 16pt; margin-bottom: 0.5rem; }
+
+    /* Conserva intacto el diseño de tu ticket de venta */
+    .ticket { border: none !important; }
+    .ticket table, .ticket th, .ticket td { border: none !important; }
 }
