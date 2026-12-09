@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 <body>
-    <header class="site-header">
+    <header class="site-header no-print">
         <nav>
             <a href="{% url 'inicio' %}" class="logo">Arte y Papel</a>
             <div class="nav-links">
@@ -33,7 +33,7 @@
 
     <main class="container">
         {% if messages %}
-            <ul class="messages">
+            <ul class="messages no-print">
                 {% for message in messages %}
                     <li class="message {{ message.tags }}">{{ message }}</li>
                 {% endfor %}
@@ -43,7 +43,7 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer no-print">
         <p>© {% now "Y" %} — Xavier Mark Lozano Santana</p> 
     </footer>
 </body>
